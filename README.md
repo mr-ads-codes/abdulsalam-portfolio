@@ -1,19 +1,13 @@
-# Abdul Salam — Professional Portfolio
+# Abdul Salam — Portfolio
 
-A fast, responsive personal portfolio for Abdul Salam, presenting experience across project management, public-sector operations, international e-commerce, data, and digital products.
+Personal portfolio covering public-sector IT operations, e-commerce and selected web projects.
 
-## Highlights
+The site is plain HTML and CSS. It includes a downloadable résumé, local WebP images and metadata for search and sharing. It works without JavaScript or a build step.
 
-- Responsive one-page design with accessible navigation
-- Optimized embedded WebP portrait and lightweight static assets
-- Featured work covering FlatLedger, VYLMORA, IRFAN Tiles Zone, and Amazon operations
-- Search and social metadata, JSON-LD, sitemap, and robots configuration
-- GitHub Pages compatible with no build step
+## Preview locally
 
-## Local preview
-
-Serve the repository root with any static HTTP server, then open `index.html` through that server.
+Run `python -m http.server 8000` from the repository root, then visit `http://localhost:8000/`.
 
 ## Deployment
 
-The production site is published through GitHub Pages from the repository's default branch.
+GitHub Pages publishes the site from the repository's default branch.
