@@ -1,55 +1,28 @@
-const header = document.querySelector("[data-header]");
-const menuToggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".primary-nav");
-const navLinks = nav.querySelectorAll("a");
-const reduceMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)",
-).matches;
+const header = document.querySelector(".page-header");
+const menu = header.querySelector(".menu-toggle");
+const nav = document.getElementById(menu.getAttribute("aria-controls"));
+const mobileLayout = window.matchMedia("(max-width: 620px)");
 
-const setMenu = (open) => {
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.querySelector(".sr-only").textContent = open
-    ? "Close navigation"
-    : "Open navigation";
-  nav.classList.toggle("is-open", open);
-  document.body.classList.toggle("menu-open", open);
-};
-
-menuToggle.addEventListener("click", () => {
-  setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
-});
-
-navLinks.forEach((link) =>
-  link.addEventListener("click", () => setMenu(false)),
-);
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") setMenu(false);
-});
-
-const updateHeader = () =>
-  header.classList.toggle("is-scrolled", window.scrollY > 24);
-updateHeader();
-window.addEventListener("scroll", updateHeader, { passive: true });
-
-const revealItems = document.querySelectorAll(".reveal");
-
-if (reduceMotion || !("IntersectionObserver" in window)) {
-  revealItems.forEach((item) => item.classList.add("is-visible"));
-} else {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
-  );
-
-  revealItems.forEach((item) => observer.observe(item));
+function setMenu(open) {
+  menu.hidden = !mobileLayout.matches;
+  menu.setAttribute("aria-expanded", String(open));
+  nav.hidden = mobileLayout.matches && !open;
 }
 
-document.querySelector("[data-year]").textContent = new Date().getFullYear();
+setMenu(false);
+mobileLayout.addEventListener("change", () => setMenu(false));
+
+menu.addEventListener("click", () => {
+  setMenu(menu.getAttribute("aria-expanded") !== "true");
+});
+
+nav.addEventListener("click", (event) => {
+  if (mobileLayout.matches && event.target.closest("a")) setMenu(false);
+});
+
+header.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    menu.focus();
+  }
+});

@@ -2,7 +2,7 @@
 
 Personal portfolio covering public-sector IT operations, e-commerce and selected web projects.
 
-The site is plain HTML and CSS. It includes a downloadable résumé, local WebP images and metadata for search and sharing. It works without JavaScript or a build step.
+The site uses HTML and CSS, with a small script for the mobile menu. The navigation also works without JavaScript. The site includes a downloadable résumé, local WebP images and metadata for search and sharing. No build step is required.
 
 ## Preview locally
 

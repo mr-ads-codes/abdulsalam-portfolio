@@ -18,7 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261207">
+  <link rel="stylesheet" href="styles.css?v=20261208">
+  <script src="scripts.js?v=20261208" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,7 +42,11 @@
         <span class="initials" aria-hidden="true">AS</span>
         <span>Abdul Salam</span>
       </a>
-      <nav aria-label="Main navigation">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav id="primary-nav" aria-label="Main navigation">
         <a href="#experience">Experience</a>
         <a href="#work">Projects</a>
         <a href="#expertise">Skills</a>
@@ -208,6 +213,10 @@
         </div>
         <div class="contact-actions">
           <a class="button button-light" href="mailto:as1745722@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+          <div class="direct-contact">
+            <a class="button button-contact" href="https://wa.me/923176338510">WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="button button-contact" href="tel:+923176338510">Call <span aria-hidden="true">↗</span></a>
+          </div>
           <div class="contact-links">
             <a href="https://www.linkedin.com/in/mr-abdul-salam">LinkedIn <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/mr-ads-codes">GitHub <span aria-hidden="true">↗</span></a>
